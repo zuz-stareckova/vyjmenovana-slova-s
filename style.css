@@ -89,7 +89,9 @@ h3 {
   padding: 12px 24px;
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(180, 83, 9, 0.4);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .btn-primary:hover {
@@ -138,7 +140,9 @@ h3 {
   font-size: 0.95rem;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
 }
 
 .back-to-hub:hover {
@@ -592,64 +596,74 @@ h3 {
 }
 
 .wood-target-btn {
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #fef3c7 0%,
-    #fef3c7 38%,
-    #dc2626 39%,
-    #dc2626 55%,
-    #fef3c7 56%,
-    #fef3c7 72%,
-    #1d4ed8 73%,
-    #1d4ed8 88%,
-    #92400e 89%,
-    #78350f 100%
-  );
-  border: 6px solid #78350f;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  position: relative;
+  width: 260px;
+  height: 260px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  transition: transform 0.18s ease, filter 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease;
+}
+
+/* Samotný obrázek terče s odstraněným bílým pozadím */
+.wood-target-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("images/terc.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+  z-index: 1;
 }
 
 .wood-target-btn:hover:not(:disabled) {
   transform: scale(1.08);
-  filter: brightness(1.05);
 }
 
+/* Vysoce čitelný štítek se slovem nad terčem */
 .wood-target-btn .target-word {
+  position: relative;
+  z-index: 2;
   font-family: "Rubik", sans-serif;
-  font-size: 2rem;
+  font-size: 1.65rem;
   font-weight: 900;
-  color: #1f2937;
-  background: rgba(255, 255, 255, 0.92);
-  padding: 4px 14px;
+  color: #111827;
+  background: #ffffff;
+  padding: 6px 16px;
   border-radius: 12px;
-  border: 2px solid #d97706;
+  border: 3px solid #92400e;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .wood-target-btn .target-sub {
-  margin-top: 6px;
-  font-size: 0.78rem;
+  position: relative;
+  z-index: 2;
+  margin-top: 8px;
+  font-size: 0.82rem;
   font-weight: 800;
-  color: #fff;
+  color: #ffffff;
   background: #78350f;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
 
 .wood-target-btn.ans-correct {
-  box-shadow: 0 0 24px #22c55e, 0 0 0 6px #16a34a;
+  filter: drop-shadow(0 0 18px #22c55e) drop-shadow(0 0 8px #16a34a);
 }
 
 .wood-target-btn.ans-wrong {
-  box-shadow: 0 0 24px #ef4444, 0 0 0 6px #dc2626;
+  filter: drop-shadow(0 0 18px #ef4444) drop-shadow(0 0 8px #dc2626);
 }
 
 .filled-word {
@@ -690,7 +704,9 @@ h3 {
   background: #f59e0b;
   color: #fff;
   transform: scale(1.06);
-  box-shadow: 0 0 0 3px #fff, 0 6px 14px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
 .five-chests-row {
@@ -900,32 +916,44 @@ h3 {
 .scale-riddle-card {
   background: rgba(250, 253, 248, 0.96);
   border: 3px solid #2d6a4f;
-  border-radius: 18px;
-  padding: 14px 20px;
-  margin-bottom: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 10px 18px;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
 .scale-riddle-text {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: #1b4332;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
-.modern-scale-svg {
+.scale-img-wrap {
+  position: relative;
   width: 100%;
-  max-width: 460px;
-  height: auto;
+  max-width: 310px; /* zmenšeno z 440px, aby se vešly pytlíky pod váhu */
+  margin: 0 auto 10px;
+  transition: transform 0.35s ease;
+}
+
+.real-scale-img {
+  width: 100%;
+  max-height: 36vh; /* pojistka pro menší notebooky */
+  object-fit: contain;
   display: block;
-  margin: 0 auto 12px;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
 }
 
 .scale-sacks-row {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 12px;
+  margin-top: 4px;
+  position: relative;
+  z-index: 5;
 }
 
 .flour-sack-btn {
@@ -941,13 +969,61 @@ h3 {
   font-weight: 800;
   color: #1b4332;
   cursor: pointer;
-  box-shadow: 0 5px 0 #1b4332, 0 8px 16px rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 5px 0 #1b4332,
+    0 8px 16px rgba(0, 0, 0, 0.25);
   transition: transform 0.12s ease;
 }
 
 .flour-sack-btn:hover {
   background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
   transform: translateY(-3px);
+}
+
+.scale-img-wrap {
+  position: relative;
+  width: min(310px, 75vw, 36vh); /* Velikost řídí jediný údaj: šířka obalu */
+  margin: 0 auto 10px;
+}
+
+.real-scale-img {
+  display: block;
+  width: 100%; /* Obrázek VŽDY vyplní přesně 100 % obalu */
+  height: auto; /* Výška se dopočítá přesně podle poměru stran obrázku */
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+
+.scale-pan-label {
+  position: absolute;
+  top: 52%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.96);
+  color: #1b4332;
+  font-family: "Rubik", sans-serif;
+  font-size: clamp(0.7rem, min(2.8vh, 4vw), 1.15rem);
+  font-weight: 900;
+  padding: 0.2em 0.55em;
+  border-radius: 0.5em;
+  border: 2px solid #d97706;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  min-width: 2em;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.scale-pan-label.is-balanced {
+  background: #bbf7d0;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.scale-pan-label.is-wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
 }
 
 /* === KÓDOVÝ ZÁMEK === */
@@ -1015,13 +1091,20 @@ h3 {
 }
 
 .chest-pin.ready .chest-circle {
-  box-shadow: 0 0 0 4px #fbbf24, 0 0 25px rgba(251, 191, 36, 0.95);
+  box-shadow:
+    0 0 0 4px #fbbf24,
+    0 0 25px rgba(251, 191, 36, 0.95);
   animation: pulseChest 1.5s infinite;
 }
 
 @keyframes pulseChest {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.08); }
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
 }
 
 /* === PRŮVODCE SOVA SÁRA === */
@@ -1042,7 +1125,9 @@ h3 {
   border-radius: 50%;
   padding: 0;
   border: 4px solid #ffffff;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 0 4px #2d6a4f;
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    0 0 0 4px #2d6a4f;
   background: #fef9c3;
   cursor: pointer;
   overflow: hidden;
@@ -1207,10 +1292,21 @@ h3 {
 }
 
 @media print {
-  body * { visibility: hidden; }
-  .diploma-card, .diploma-card * { visibility: visible; }
-  .diploma-card {
-    position: absolute; left: 0; top: 0; width: 100%; box-shadow: none;
+  body * {
+    visibility: hidden;
   }
-  .diploma-card button { display: none; }
+  .diploma-card,
+  .diploma-card * {
+    visibility: visible;
+  }
+  .diploma-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+  .diploma-card button {
+    display: none;
+  }
 }

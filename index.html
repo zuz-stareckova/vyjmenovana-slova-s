@@ -179,7 +179,8 @@
           <p class="intro-story" style="margin-bottom: 10px">
             Popletený <strong>skřítek Spleťka</strong> přeházel písmenka
             <strong>I / Í</strong> a <strong>Y / Ý</strong> po souhlásce
-            <strong>S</strong> a zamkl kouzelnou truhlu se sýrovým pokladem. Vyber si úroveň:
+            <strong>S</strong> a zamkl kouzelnou truhlu se sýrovým pokladem.
+            Vyber si úroveň:
           </p>
         </div>
 
@@ -219,9 +220,7 @@
           </div>
 
           <div class="hub-option-card active-mode">
-            <div class="mode-tag mode-tag-trainer">
-              🎯 Kouzelný trénink
-            </div>
+            <div class="mode-tag mode-tag-trainer">🎯 Kouzelný trénink</div>
             <h3>Trenažér slov po S</h3>
             <p>
               Samostatné procvičování jednotlivých miniher bez sbírání kódu a
@@ -237,7 +236,16 @@
           </div>
         </div>
 
-        <div style="margin-top: 12px; display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;">
+        <div
+          style="
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+          "
+        >
           <button
             class="btn-wood btn-small"
             onclick="logoutToLogin()"
@@ -247,12 +255,15 @@
           </button>
           <button
             class="btn-wood btn-small"
-            onclick="window.location.href='vysledky.html'"
+            onclick="window.location.href = 'vysledky.html'"
             title="Zobrazit výsledky"
           >
             📊 Výsledky
           </button>
-          <span id="hub-total-plays" style="font-size: 0.85rem; font-weight: 800; color: #92400e;"></span>
+          <span
+            id="hub-total-plays"
+            style="font-size: 0.85rem; font-weight: 800; color: #92400e"
+          ></span>
         </div>
       </div>
     </section>
@@ -273,7 +284,15 @@
           onclick="openStation(1)"
         >
           <div class="pin-circle">
-            <span class="pin-emoji">🎯</span>
+            <img
+              src="images/ikona-1.png"
+              alt="Lesní lukostřelba"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🎯</span>
           </div>
           <span class="pin-label">1. Lesní lukostřelba</span>
           <span class="pin-check hidden">✔</span>
@@ -286,7 +305,15 @@
           onclick="openStation(2)"
         >
           <div class="pin-circle">
-            <span class="pin-emoji">🧺</span>
+            <img
+              src="images/ikona-2.png"
+              alt="Sýrová spižírna"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🧺</span>
           </div>
           <span class="pin-label">2. Sýrová spižírna</span>
           <span class="pin-check hidden">✔</span>
@@ -299,7 +326,15 @@
           onclick="openStation(3)"
         >
           <div class="pin-circle">
-            <span class="pin-emoji">🌲</span>
+            <img
+              src="images/ikona-3.png"
+              alt="Smrkové bludiště"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">🌲</span>
           </div>
           <span class="pin-label">3. Smrkové bludiště</span>
           <span class="pin-check hidden">✔</span>
@@ -312,7 +347,15 @@
           onclick="openStation(4)"
         >
           <div class="pin-circle">
-            <span class="pin-emoji">📜</span>
+            <img
+              src="images/ikona-4.png"
+              alt="Sýkorkův svitek"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">📜</span>
           </div>
           <span class="pin-label">4. Sýkorkův svitek</span>
           <span class="pin-check hidden">✔</span>
@@ -325,32 +368,18 @@
           onclick="openStation(5)"
         >
           <div class="pin-circle">
-            <span class="pin-emoji">⚖️</span>
-          </div>
-          <span class="pin-label">5. Kouzelná váha</span>
-          <span class="pin-check hidden">✔</span>
-        </button>
-
-        <button
-          class="map-pin chest-pin locked"
-          id="pin-chest"
-          style="top: 23%; left: 74%"
-          onclick="openChestModal()"
-        >
-          <div class="pin-circle chest-circle">
             <img
-              src="images/truhla-syru.png"
-              alt="Kouzelná truhla"
+              src="images/ikona-5.png"
+              alt="Kouzelná váha"
               onerror="
                 this.style.display = 'none';
                 this.nextElementSibling.style.display = 'block';
               "
             />
-            <span class="pin-fallback">💰</span>
+            <span class="pin-fallback">⚖️</span>
           </div>
-          <span class="pin-label" id="chest-label"
-            >🔒 Kouzelná truhla (0/5)</span
-          >
+          <span class="pin-label">5. Kouzelná váha</span>
+          <span class="pin-check hidden">✔</span>
         </button>
       </div>
     </section>
@@ -380,8 +409,8 @@
         </button>
         <strong>🦉 Sova Sára:</strong>
         <p id="guide-hint">
-          Klikni na některé z 5 míst na mapě údolí a získej všechny číslice
-          kódu ke kouzelné truhle!
+          Klikni na některé z 5 míst na mapě údolí a získej všechny číslice kódu
+          ke kouzelné truhle!
         </p>
       </div>
       <button
@@ -410,9 +439,9 @@
         <p class="diploma-subtitle">Pohádková listina pro mistra slov po S</p>
         <div id="diploma-name" class="diploma-player">Jméno</div>
         <p class="diploma-text">
-          Úspěšně jsi přelstil skřítka Spleťku, ovládl všechna vyjmenovaná
-          slova po <strong>S</strong> a pomohl syslovi Snílkovi i sově Sáře
-          odemknout poklad!
+          Úspěšně jsi přelstil skřítka Spleťku, ovládl všechna vyjmenovaná slova
+          po <strong>S</strong> a pomohl syslovi Snílkovi i sově Sáře odemknout
+          poklad!
         </p>
         <div id="diploma-stats" class="diploma-stats"></div>
         <div
