@@ -381,6 +381,27 @@
           <span class="pin-label">5. Kouzelná váha</span>
           <span class="pin-check hidden">✔</span>
         </button>
+        <button
+          class="map-pin chest-pin locked"
+          id="pin-chest"
+          style="top: 22%; left: 72%"
+          onclick="openChestModal()"
+        >
+          <div class="pin-circle chest-circle">
+            <img
+              src="images/truhla-syru.png"
+              alt="Kouzelná truhla"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'block';
+              "
+            />
+            <span class="pin-fallback">💎</span>
+          </div>
+          <span class="pin-label" id="chest-label"
+            >🔒 Kouzelná truhla (0/5)</span
+          >
+        </button>
       </div>
     </section>
 

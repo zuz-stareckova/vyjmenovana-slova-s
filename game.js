@@ -5,8 +5,7 @@
 
 // Zde později vlož URL nového Google Apps Scriptu pro hru po S (napojené na tabulku / e-shop)
 const GOOGLE_SHEET_URL =
-  "https://script.google.com/macros/s/AKfycbwBwg2CtPxFq96PVshc6WKBbjFENt6ezbLDys1ENKrdLiVdunr5YVYDbZRTkGBXigHnFA/exec";
-
+  "https://script.google.com/macros/s/AKfycbxfmd7T9G-tGneIvoLwSrgpxwsbmkrZ6-LZwFI_WYQK3ciOdQJSoQgQ-8wNiP1YZ8eU/exec";
 const stationCodes = { 1: "4", 2: "8", 3: "2", 4: "6", 5: "1" };
 const FINAL_CODE = "48261";
 
